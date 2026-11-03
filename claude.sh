@@ -19,9 +19,8 @@ claude_project_dir_name() {
     local path="${1:?claude_project_dir_name: path required}"
     path="${path%/}"
 
-    local name="${path//\//-}"
-    name="${name//./-}"
-    name="${name//_/-}"
+    # Claude Code maps every character outside [A-Za-z0-9] to '-' (spaces too).
+    local name="${path//[^A-Za-z0-9]/-}"
 
     printf '%s' "${name}"
 }

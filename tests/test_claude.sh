@@ -17,6 +17,10 @@ test_claude_project_dir_name_special_chars() {
     assert_equals "$(claude_project_dir_name "/home/parham/Git/a_b/c.d")" "-home-parham-Git-a-b-c-d"
 }
 
+test_claude_project_dir_name_space() {
+    assert_equals "$(claude_project_dir_name "/Users/parham/Library/Application Support/rs.x")" "-Users-parham-Library-Application-Support-rs-x"
+}
+
 test_claude_project_dir_name_trailing_slash() {
     assert_equals "$(claude_project_dir_name "/home/parham/Git/foo/")" "-home-parham-Git-foo"
 }
